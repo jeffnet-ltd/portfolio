@@ -12,7 +12,7 @@ Open [index.html](index.html) directly in a browser.
 
 ## Deployment
 
-Automated deployment to AWS S3 via GitHub Actions — coming soon.
+Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which assumes an OIDC-federated IAM role (no long-lived AWS keys), mirrors `index.html`/`assets/` into the `jeffkarkariapau.co.uk` S3 bucket via `aws s3 sync --delete`, and invalidates the CloudFront distribution in front of it.
 
 ## Links
 

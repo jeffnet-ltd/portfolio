@@ -17,5 +17,5 @@ Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/depl
 ## Links
 
 - [GitHub](https://github.com/jeffnet-ltd)
-- [LinkedIn](https://www.linkedin.com/in/jeff-karkari-apau)
+- [LinkedIn](https://www.linkedin.com/in/jeffrey-karkari-apau)
 - [Hugging Face](https://huggingface.co/spaces/JeffNet/)

@@ -17,64 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    @layer components {
-      .btn-dashboard {
-        @apply font-mono text-sm px-4 py-2 border border-neutral-700 rounded-md
-               text-neutral-200 hover:bg-neutral-800 hover:border-neutral-600 transition-colors;
-      }
-      .subheading {
-        @apply font-mono text-xs uppercase tracking-wider text-neutral-500 mb-1;
-      }
-    }
-
-    html.js .reveal {
-      opacity: 0;
-      filter: blur(6px);
-      transform: translateY(14px);
-      transition: opacity .7s cubic-bezier(0.16,1,0.3,1),
-                  filter .7s cubic-bezier(0.16,1,0.3,1),
-                  transform .7s cubic-bezier(0.16,1,0.3,1);
-    }
-    html.js .reveal.is-visible {
-      opacity: 1;
-      filter: blur(0);
-      transform: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html.js .reveal { opacity: 1; filter: none; transform: none; transition: none; }
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background-color: #34d399;
-    }
-    @keyframes status-pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .35; }
-    }
-    html.js .status-dot { animation: status-pulse 2s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .status-dot { animation: none; opacity: 1; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body class="bg-neutral-950 text-white font-sans antialiased">
 
@@ -247,7 +190,7 @@
                 </div>
                 <div>
                   <h4 class="subheading">AI-SDLC Solution</h4>
-                  <p>Built this site as a single fast-loading page with no build step, iterating on the copy and layout directly until it matched how I actually want to present my work.</p>
+                  <p>Built this site as a single fast-loading page with a minimal Tailwind build step, iterating on the copy and layout directly until it matched how I actually want to present my work.</p>
                 </div>
                 <div>
                   <h4 class="subheading">Engineering Safeguards</h4>

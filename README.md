@@ -12,7 +12,7 @@ Open [index.html](index.html) directly in a browser.
 
 ## Deployment
 
-Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which assumes an OIDC-federated IAM role (no long-lived AWS keys), mirrors `index.html`/`assets/` into the `jeffkarkariapau.co.uk` S3 bucket via `aws s3 sync --delete`, and invalidates the CloudFront distribution in front of it.
+Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which validates the site artifacts and publishes the repo root to GitHub Pages via `actions/upload-pages-artifact` and `actions/deploy-pages`. Live at [https://jeffnet-ltd.github.io/portfolio/](https://jeffnet-ltd.github.io/portfolio/).
 
 ## Links
 

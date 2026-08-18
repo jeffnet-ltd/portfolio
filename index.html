@@ -143,15 +143,15 @@
               <div class="mt-5 space-y-4 text-sm text-neutral-300">
                 <div>
                   <h4 class="subheading">Context / Problem</h4>
-                  <p>Manual log analysis and server triage loops slow down critical production environment recovery.</p>
+                  <p>When production breaks, digging through raw server logs by hand to find the root cause eats into recovery time when every minute counts.</p>
                 </div>
                 <div>
                   <h4 class="subheading">AI-SDLC Solution</h4>
-                  <p>Built a cloud-native parser utilizing Anthropic's Claude SDK to extract structured JSON data and SRE playbooks from raw server outputs.</p>
+                  <p>Built a parser powered by Anthropic's Claude that reads raw server logs and turns them into structured data plus a ready-to-follow SRE playbook.</p>
                 </div>
                 <div>
                   <h4 class="subheading">Engineering Safeguards</h4>
-                  <p>Implemented an agentic 3-turn self-correction loop to intercept and self-heal malformed model responses, integrated a deterministic xUnit testing suite via an IAnthropicClientFactory seam, and engineered token-budget rate limiting to protect operational costs.</p>
+                  <p>Added a self-correction loop that catches and retries malformed AI responses, a test suite that swaps in a fake model so tests never call the real API, and a token budget that keeps runaway costs in check.</p>
                 </div>
               </div>
               <a href="https://huggingface.co/spaces/JeffNet/analeptic-log-parser" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 font-mono text-sm text-emerald-400 hover:text-emerald-300 mt-6 pt-2">View Project <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span></a>
@@ -168,15 +168,15 @@
               <div class="mt-5 space-y-4 text-sm text-neutral-300">
                 <div>
                   <h4 class="subheading">Context / Problem</h4>
-                  <p>Unstructured business document flows leave critical operational data siloed and slow down leadership decision cycles.</p>
+                  <p>Important business documents pile up in different formats, and pulling out the numbers leadership actually needs takes hours of manual reading.</p>
                 </div>
                 <div>
                   <h4 class="subheading">AI-SDLC Solution</h4>
-                  <p>Built an automated async ingestion pipeline that intercepts, classifies, and reads enterprise data streams using multi-agent chunking strategies.</p>
+                  <p>Built an async pipeline that automatically classifies incoming documents, breaks them into manageable chunks, and has AI agents read and summarize each one.</p>
                 </div>
                 <div>
                   <h4 class="subheading">Engineering Safeguards</h4>
-                  <p>Designed localized validation checkpoints to maintain context preservation across pipeline stages, preventing synthesis drifts and reducing token processing overhead.</p>
+                  <p>Added validation checks between each pipeline stage to catch drift before it compounds, and chunk documents intelligently to keep token usage — and cost — under control.</p>
                 </div>
               </div>
               <a href="https://huggingface.co/spaces/JeffNet/briefbot" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 font-mono text-sm text-emerald-400 hover:text-emerald-300 mt-6 pt-2">View Project <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span></a>
@@ -188,44 +188,70 @@
             <img src="assets/screenshots/polybot.jpg" alt="Screenshot of the PolyBot multilingual language tutor interface" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover border-b border-neutral-800" />
             <div class="p-6 sm:p-8 flex flex-col flex-1">
               <span class="font-mono text-xs text-emerald-400 tracking-wide">[PRODUCTION PLATFORM // AWS ECS FARGATE & RUNPOD]</span>
-              <h3 class="text-xl font-semibold mt-3">PolyBot: Multilingual AI Language Platform & Serverless Inference Engine</h3>
+              <h3 class="text-xl font-semibold mt-3">PolyBot</h3>
+              <p class="text-neutral-400 text-sm mt-1">Multilingual AI Language Tutor & Serverless Inference Platform</p>
               <div class="mt-5 space-y-4 text-sm text-neutral-300">
                 <div>
                   <h4 class="subheading">Context / Problem</h4>
-                  <p>Running local large language models (LLMs) and automated speech pipelines within standard, resource-constrained container networks results in extreme latency, high idle compute costs, and out-of-memory crashes.</p>
+                  <p>Running a large language model and speech pipeline on a typical small server means slow responses, wasted spend on idle compute, and crashes when memory runs out.</p>
                 </div>
                 <div>
                   <h4 class="subheading">AI-SDLC Solution</h4>
-                  <p>Built a production-grade multilingual platform offering a complete 80-lesson CEFR A1 curriculum. Engineered an asynchronous decoupled architecture separating user routing from core computing resources: serving a FastAPI backend on AWS ECS Fargate, shifting heavy LLM inference to Llama 3 8B Instruct models running on RunPod Serverless GPUs via specialized custom CUDA/PyTorch workers, and integrating Azure Speech Services for TTS.</p>
+                  <p>Built a full language-learning platform with an 80-lesson beginner curriculum, splitting the backend in two: a lightweight FastAPI service handles routing on AWS Fargate, while the heavy lifting — a Llama 3 8B model — runs on serverless GPUs that spin up only when needed, with Azure handling text-to-speech.</p>
                 </div>
                 <div>
                   <h4 class="subheading">Engineering Safeguards</h4>
-                  <p>Resolved severe cross-origin/mixed-content blockers by routing static React S3 assets and the HTTP ALB through a single, unified CloudFront distribution (same-origin, SameSite=Lax architecture). Optimized system memory footprints to fit strict 2GB Fargate limits by optimizing OpenAI Whisper STT down to the 'small' model size local to the container, and established complete end-to-end data security via TLS-authenticated Motor async drivers connecting to MongoDB Atlas.</p>
+                  <p>Fixed cross-origin errors by routing the frontend and backend through a single CloudFront distribution instead of two separate origins, shrank the speech-to-text model to fit inside a strict 2GB memory limit, and encrypted every database connection end-to-end.</p>
                 </div>
               </div>
               <a href="https://d2r1f6dy1chiig.cloudfront.net/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 font-mono text-sm text-emerald-400 hover:text-emerald-300 mt-6 pt-2">View Project <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span></a>
             </div>
           </article>
 
-          <!-- CARD 4: This Site (Meta) -->
+          <!-- CARD 4: Clear Spend -->
+          <article class="reveal border border-neutral-800 rounded-lg overflow-hidden bg-neutral-900/40 hover:border-neutral-700 hover:-translate-y-0.5 transition-all flex flex-col">
+            <img src="assets/screenshots/clear-spend.jpg" alt="Screenshot of the Clear Spend household budgeting dashboard" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover border-b border-neutral-800" />
+            <div class="p-6 sm:p-8 flex flex-col flex-1">
+              <span class="font-mono text-xs text-emerald-400 tracking-wide">[PRODUCTION PWA // PYTHON FASTAPI & REACT]</span>
+              <h3 class="text-xl font-semibold mt-3">Clear Spend</h3>
+              <p class="text-neutral-400 text-sm mt-1">Household Payday Splitting & Reconciliation Engine</p>
+              <div class="mt-5 space-y-4 text-sm text-neutral-300">
+                <div>
+                  <h4 class="subheading">Context / Problem</h4>
+                  <p>Splitting a household's shared payday across bills, groceries, debt overpayment, and savings by hand is tedious and error-prone.</p>
+                </div>
+                <div>
+                  <h4 class="subheading">AI-SDLC Solution</h4>
+                  <p>Built an installable PWA that computes the full pot-by-pot transfer plan automatically from real bank transaction data, backed by a Python FastAPI service and a React 19 + Vite frontend.</p>
+                </div>
+                <div>
+                  <h4 class="subheading">Engineering Safeguards</h4>
+                  <p>Gated every baseline change behind two-person approval and added a pre-transfer reconciliation check so nothing moves before it's been verified against the actual statements.</p>
+                </div>
+              </div>
+              <a href="https://jeffnet-win11-pc.taile6effe.ts.net:8443" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 font-mono text-sm text-emerald-400 hover:text-emerald-300 mt-6 pt-2">View Project <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- CARD 5: This Site (Meta) -->
           <article class="reveal border border-neutral-800 rounded-lg overflow-hidden bg-neutral-900/40 hover:border-neutral-700 hover:-translate-y-0.5 transition-all flex flex-col">
             <img src="assets/screenshots/portfolio.jpg" alt="Screenshot of this portfolio site's hero section" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover border-b border-neutral-800" />
             <div class="p-6 sm:p-8 flex flex-col flex-1">
-              <span class="font-mono text-xs text-emerald-400 tracking-wide">[META WORKFLOW // AWS STATIC INFRASTRUCTURE]</span>
+              <span class="font-mono text-xs text-emerald-400 tracking-wide">[META WORKFLOW // GITHUB PAGES]</span>
               <h3 class="text-xl font-semibold mt-3">AI-Augmented Engineering Portfolio (This Site)</h3>
               <p class="text-neutral-400 text-sm mt-1">Autonomous Prototyping & CI/CD Content Delivery Pipeline</p>
               <div class="mt-5 space-y-4 text-sm text-neutral-300">
                 <div>
                   <h4 class="subheading">Context / Problem</h4>
-                  <p>Static portfolio management often suffers from slow deployment latency and misaligned professional positioning.</p>
+                  <p>A portfolio that's slow to update or doesn't clearly explain what you actually do isn't doing its job.</p>
                 </div>
                 <div>
                   <h4 class="subheading">AI-SDLC Solution</h4>
-                  <p>Engineered this portfolio platform utilizing an ultra-lean AI-SDLC design pattern, using architectural prompt iteration to build responsive, high-performance static pages.</p>
+                  <p>Built this site as a single fast-loading page with no build step, iterating on the copy and layout directly until it matched how I actually want to present my work.</p>
                 </div>
                 <div>
                   <h4 class="subheading">Engineering Safeguards</h4>
-                  <p>Completely automated the continuous integration/continuous deployment (CI/CD) chain using GitHub Actions to compile, test, and securely deploy the distribution layer directly into an Amazon S3 static bucket environment on every main branch commit.</p>
+                  <p>Every push to main runs through GitHub Actions, which checks the page and its assets are all present and valid before publishing straight to GitHub Pages — no manual deploy step, no risk of shipping a broken page.</p>
                 </div>
               </div>
               <a href="https://github.com/jeffnet-ltd/portfolio" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 font-mono text-sm text-emerald-400 hover:text-emerald-300 mt-6 pt-2">View Project <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span></a>

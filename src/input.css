@@ -7,6 +7,10 @@
     @apply font-mono text-sm px-4 py-2 border border-neutral-700 rounded-md
            text-neutral-200 hover:bg-neutral-800 hover:border-neutral-600 transition-colors;
   }
+  .btn-primary {
+    @apply font-mono text-sm px-4 py-2 rounded-md bg-emerald-400 text-neutral-950
+           font-medium hover:bg-emerald-300 transition-colors;
+  }
   .subheading {
     @apply font-mono text-xs uppercase tracking-wider text-neutral-400 mb-1;
   }
@@ -16,6 +20,13 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid #34d399;
   outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 html.js .reveal {

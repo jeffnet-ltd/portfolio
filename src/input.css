@@ -8,8 +8,14 @@
            text-neutral-200 hover:bg-neutral-800 hover:border-neutral-600 transition-colors;
   }
   .subheading {
-    @apply font-mono text-xs uppercase tracking-wider text-neutral-500 mb-1;
+    @apply font-mono text-xs uppercase tracking-wider text-neutral-400 mb-1;
   }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
 }
 
 html.js .reveal {
